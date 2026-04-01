@@ -476,7 +476,6 @@ class LTX2DMD(nn.Module):
                 dtype=self.dtype,
                 video_height=video_height,
                 video_width=video_width,
-                registry=shared_registry,
             )
 
         checkpoint_state_cache: Dict[str, dict] = {}
@@ -497,7 +496,6 @@ class LTX2DMD(nn.Module):
             gemma_path=args.gemma_path,
             device=self.device,
             dtype=self.dtype,
-            registry=shared_registry,
         )
         _init_log("text encoder init done")
 
@@ -506,7 +504,6 @@ class LTX2DMD(nn.Module):
             checkpoint_path=args.checkpoint_path,
             device=self.device,
             dtype=self.dtype,
-            registry=shared_registry,
         )
         _init_log("vae init done")
 
